@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-950 text-gray-100 font-sans antialiased;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-gray-900;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-600 rounded-full;
+}
+
+/* Markdown content styles */
+.prose-ba h1 { @apply text-2xl font-bold mt-6 mb-3 text-white; }
+.prose-ba h2 { @apply text-xl font-semibold mt-5 mb-2 text-white; }
+.prose-ba h3 { @apply text-lg font-semibold mt-4 mb-2 text-gray-100; }
+.prose-ba p  { @apply mb-3 text-gray-200 leading-relaxed; }
+.prose-ba ul { @apply list-disc pl-5 mb-3 text-gray-200 space-y-1; }
+.prose-ba ol { @apply list-decimal pl-5 mb-3 text-gray-200 space-y-1; }
+.prose-ba li { @apply leading-relaxed; }
+.prose-ba strong { @apply font-semibold text-white; }
+.prose-ba code { @apply bg-gray-800 text-blue-300 px-1.5 py-0.5 rounded text-sm font-mono; }
+.prose-ba pre  { @apply bg-gray-800 rounded-lg p-4 mb-3 overflow-x-auto; }
+.prose-ba pre code { @apply bg-transparent p-0 text-gray-200; }
+.prose-ba table { @apply w-full border-collapse mb-4 text-sm; }
+.prose-ba th { @apply bg-gray-800 text-gray-100 font-semibold px-3 py-2 text-left border border-gray-700; }
+.prose-ba td { @apply px-3 py-2 border border-gray-700 text-gray-200; }
+.prose-ba tr:nth-child(even) td { @apply bg-gray-800/50; }
+.prose-ba blockquote { @apply border-l-4 border-blue-500 pl-4 italic text-gray-400 my-3; }
+.prose-ba hr { @apply border-gray-700 my-4; }
+.prose-ba a { @apply text-blue-400 underline; }

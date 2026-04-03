@@ -1,0 +1,31 @@
+# Environment / secrets
+.env
+*.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Docker volumes / runtime data
+backend/uploads/
+backend/chroma_db/
+backend/repos/
+backend/generated_docs/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
