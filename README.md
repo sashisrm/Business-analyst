@@ -229,21 +229,57 @@ docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
 
 ### Option C — Local (no Docker)
 
-**Backend:**
+#### 1. Environment variables
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` — minimum required:
+
+| Variable | Description |
+|---|---|
+| `ANTHROPIC_API_KEY` | Your Anthropic API key from [console.anthropic.com](https://console.anthropic.com) |
+| `DATABASE_URL` | PostgreSQL async URL (default: `postgresql+asyncpg://postgres:postgres@localhost:5432/ba_agent`) |
+| `JWT_SECRET` | A long random string for signing JWT tokens |
+
+Optional JIRA variables (`JIRA_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, `JIRA_PROJECT_KEY`) can be left blank — JIRA is configured per-project in the UI.
+
+#### 2. Create the PostgreSQL database
+
+```bash
+psql -U postgres -c "CREATE DATABASE ba_agent;"
+```
+
+#### 3. Backend
+
 ```bash
 cd backend
 python -m venv venv
 source venv/bin/activate       # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-**Frontend:**
+The API runs at `http://localhost:8000`. Interactive docs at `http://localhost:8000/docs`.
+
+> Database tables are created automatically on first startup via SQLAlchemy's `create_all`.
+
+#### 4. Frontend
+
+Open a second terminal:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+
+The UI runs at `http://localhost:5173`.
+
+#### 5. Open the app
+
+Navigate to `http://localhost:5173`, click **Register** to create an account, then **Login**.
 
 ---
 
